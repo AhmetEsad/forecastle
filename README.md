@@ -523,6 +523,13 @@ All 154 runs completed and passed the canonical schedule checks. Persistence rem
 France, Italy, and the United Kingdom; learned models produce repeatable gains in Canada, Japan,
 and the United States.
 
+The matched seven-market expanding-direct study is available under
+[`results/experiments/g7_expanding_direct_h20/`](results/experiments/g7_expanding_direct_h20/).
+All 238 runs completed without divergence. Recursive step-20 forecasts outperform direct `t+20`
+forecasts in 50 of 56 shared non-persistence comparisons. LSTM-GRU improves on standalone LSTM in
+13 of 14 market-feature conditions, but neither recurrent model beats persistence in aggregate
+direct price RMSE.
+
 ### Direct versus recursive and rolling versus expanding
 
 Two follow-up batches reuse the canonical dated forecast schedule committed with the recursive

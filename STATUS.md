@@ -1,6 +1,6 @@
 # Forecastle Project Status
 
-Last updated: 2026-07-24
+Last updated: 2026-07-25
 
 ## Summary
 
@@ -172,6 +172,23 @@ linear regression. Curated metrics, fold and horizon summaries, integrity eviden
 and plots are under
 [`results/experiments/g7_expanding_recursive_h20/`](results/experiments/g7_expanding_recursive_h20/).
 
+### G7 expanding direct benchmark
+
+The matched direct benchmark completed all 238 runs without failure or divergence. It evaluates
+only the endpoint at `t+20`; all dated schedules and feature-condition controls passed.
+
+Canada indicator CNN1D lowers price RMSE by 3.21% versus persistence in all three seeds. United
+States indicator DNFS improves by 3.19% in all three seeds. Japan Close-only MLP improves by 0.45%
+in two of three seeds and is best treated as a tie. Persistence remains strongest in France,
+Germany, Italy, and the United Kingdom.
+
+Recursive forecasting is substantially stronger at the matched endpoint: it beats direct
+forecasting in 50 of 56 shared non-persistence model-feature-market comparisons, with a median
+direct penalty of 7.48%. LSTM-GRU improves on standalone LSTM in 13 of 14 direct conditions and 32
+of 42 paired seeds, but neither recurrent model beats persistence on aggregate direct price RMSE.
+Curated evidence is under
+[`results/experiments/g7_expanding_direct_h20/`](results/experiments/g7_expanding_direct_h20/).
+
 ## G7 benchmark design
 
 The G7 protocol covers Canada, France, Germany, Italy, Japan, the United Kingdom, and the United
@@ -182,7 +199,7 @@ architectures, and repeated seeds.
 
 The exact CSV snapshots, SHA-256 hashes, downloader presets, and benchmark configurations are
 versioned with the project. Close-only and indicator conditions share a 33-row warm-up and
-identical dated schedules within each market. Configuration validation resolves 1,232 unique
+identical dated schedules within each market. Configuration validation resolves 1,274 unique
 physical run identities without duplicate deterministic baselines. The DAX source is Yahoo's
 `^GDAXI` performance index, which incorporates distributions and must be considered when
 interpreting cross-market comparisons.
@@ -218,8 +235,8 @@ or easily regenerated artifacts.
 - BIST100 linear regression with indicators is numerically unstable under recursive forecasting.
 - The G7 DAX snapshot is the `^GDAXI` performance index, while the other datasets do not all share
   that total-return treatment.
-- The G7 expanding-recursive model set does not include standalone LSTM, so it cannot isolate the
-  benefit of LSTM-GRU over an ordinary LSTM.
+- Standalone LSTM is included in the G7 expanding-direct benchmark but not the expanding-recursive
+  benchmark, so its LSTM-GRU comparison currently applies only to direct endpoint forecasting.
 
 ## Useful commands
 
