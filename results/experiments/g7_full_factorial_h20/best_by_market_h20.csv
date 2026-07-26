@@ -1,0 +1,8 @@
+market,method,model,feature_set,seeds_completed,price_rmse,persistence_price_rmse,improvement_over_persistence_pct
+canada_tsx,expanding_recursive,cnn1d,indicators,5,1002.5992801357372,1065.999041467277,5.947450125684373
+france_cac40,rolling_recursive,dnfs,indicators,5,305.7258217465345,308.62595688260745,0.9396925538496026
+germany_dax,expanding_recursive,dnfs,indicators,5,775.2366525490847,786.3276573616018,1.4104813316284992
+italy_ftse_mib,expanding_recursive,naive_persistence,close,1,1707.6033065766703,1707.6033065766703,0.0
+japan_nikkei225,expanding_recursive,cnn1d,indicators,5,2432.7809787062115,2526.0954684645912,3.6940207099574907
+uk_ftse100,expanding_recursive,naive_persistence,close,1,221.59724585724905,221.59724585724905,0.0
+us_sp500,expanding_recursive,cnn1d,indicators,5,183.97140097708888,196.18022252252916,6.223268272640603

@@ -1,5 +1,7 @@
 status: completed
-report_dir: /kaggle/working/forecastle/outputs/batches/g7_staged_2006_2026/_queues/queue_61947cc0b3d0/combined_report
+physical_runs: 350
+failed_runs: 0
 source_batches:
-- /kaggle/working/forecastle/outputs/batches/g7_staged_2006_2026/g7_stage2a_expanding_direct_baselines
-- /kaggle/working/forecastle/outputs/batches/g7_staged_2006_2026/g7_stage2a_expanding_direct_neural
+- g7_stage2a_expanding_direct_baselines
+- g7_stage2a_expanding_direct_neural
+- g7_stage3_expanding_direct_extra_seeds

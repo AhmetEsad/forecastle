@@ -1,0 +1,14 @@
+| feature_set | model | combinations | complete_combinations | incomplete_combinations | failed_combinations | planned_runs | completed_runs | failed_runs | divergence_count | mean_price_rmse_rank | std_price_rmse_rank | mean_ratio_to_persistence | runs |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| close | naive_persistence | 7 | 7 | 0 | 0 | 7 | 7 | 0 | 0 | 1.28571 | 0.48795 | 1 | 7 |
+| close | mlp | 7 | 7 | 0 | 0 | 35 | 35 | 0 | 0 | 2.31429 | 1.07844 | 1.18837 | 35 |
+| close | lstm_gru | 7 | 7 | 0 | 0 | 35 | 35 | 0 | 0 | 3.25714 | 0.950011 | 1.21696 | 35 |
+| close | dnfs | 7 | 7 | 0 | 0 | 35 | 35 | 0 | 0 | 3.71429 | 1.07297 | 1.22297 | 35 |
+| close | cnn1d | 7 | 7 | 0 | 0 | 35 | 35 | 0 | 0 | 4.6 | 0.811679 | 1.39681 | 35 |
+| close | linear_regression | 7 | 7 | 0 | 0 | 7 | 7 | 0 | 0 | 5.28571 | 0.95119 | 1.43202 | 7 |
+| indicators | naive_persistence | 7 | 7 | 0 | 0 | 7 | 7 | 0 | 0 | 1.28571 | 0.48795 | 1 | 7 |
+| indicators | dnfs | 7 | 7 | 0 | 0 | 35 | 35 | 0 | 0 | 2.11429 | 0.676123 | 1.13873 | 35 |
+| indicators | lstm_gru | 7 | 7 | 0 | 0 | 35 | 35 | 0 | 0 | 3.42857 | 0.884032 | 1.21235 | 35 |
+| indicators | cnn1d | 7 | 7 | 0 | 0 | 35 | 35 | 0 | 0 | 3.82857 | 1.38236 | 1.28501 | 35 |
+| indicators | mlp | 7 | 7 | 0 | 0 | 35 | 35 | 0 | 0 | 4.31429 | 0.900047 | 1.30353 | 35 |
+| indicators | linear_regression | 7 | 7 | 0 | 0 | 7 | 7 | 0 | 0 | 5.71429 | 0.48795 | 1.4986 | 7 |

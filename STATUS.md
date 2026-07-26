@@ -154,40 +154,35 @@ models and linear regression. S&P 500 window effects are mostly small, although 
 indicator CNN1D by 4.27%. On BIST100, rolling improves indicator LSTM-GRU by 3.51% but substantially
 hurts CNN1D, MLP, and Close-only linear regression.
 
-### G7 expanding recursive benchmark
+### G7 matched methodology benchmark
 
-The controlled G7 benchmark completed all 154 planned runs across seven markets, two feature
-conditions, five models, and three neural seeds. All canonical-plan and persistence-control checks
-passed, with no failed or divergent runs.
+The controlled G7 study now contains 1,274 completed physical runs across seven markets, two
+feature conditions, direct and recursive forecasting, and expanding and rolling walk-forward
+windows. This includes the 1,232-run common matrix plus 42 standalone-LSTM expanding-direct runs.
+All canonical-plan checks passed, with no failed or divergent runs.
 
-Persistence remains strongest in France, Italy, and the United Kingdom. Canada indicator CNN1D
-beats persistence by 6.87% in all three seeds. Japan indicator CNN1D improves price RMSE by 2.31%,
-although the Close-only CNN1D result is more seed-consistent. In the United States, Close-only
-LSTM-GRU is strongest at 5.28% better than persistence in all three seeds. Germany's sub-1% DNFS
-advantage is too seed-variable to distinguish confidently from a tie.
+Recursive forecasting is substantially stronger at the matched endpoint. Recursive step 20 beats
+direct `t+20` in 62 of 70 expanding-window and 65 of 70 rolling-window learned-model conditions.
+Expanding history is also the safer general policy: it beats rolling in 48 of 70 recursive and 55
+of 70 direct comparisons at horizon 20. DNFS is the principal rolling-window exception.
 
-Indicators improve DNFS on average in all seven markets, but do not make it universally superior
-to persistence. Their effect on CNN1D is market-dependent, and they generally worsen LSTM-GRU and
-linear regression. Curated metrics, fold and horizon summaries, integrity evidence, matched plans,
-and plots are under
-[`results/experiments/g7_expanding_recursive_h20/`](results/experiments/g7_expanding_recursive_h20/).
+At the common endpoint, expanding-recursive indicator CNN1D is best in Canada, Japan, and the
+United States. Rolling-recursive indicator DNFS is best in France, while expanding-recursive
+indicator DNFS is best in Germany. Persistence remains best in Italy and the United Kingdom.
+Canada and the United States provide the clearest learned-model gains; France and Germany remain
+near-ties.
 
-### G7 expanding direct benchmark
+Indicators generally improve CNN1D and DNFS but are neutral or harmful for linear regression, MLP,
+and the recurrent models. The three-seed expanding-direct LSTM comparison favors LSTM-GRU in 13 of
+14 market-feature conditions and 32 of 42 paired seeds.
 
-The matched direct benchmark completed all 238 runs without failure or divergence. It evaluates
-only the endpoint at `t+20`; all dated schedules and feature-condition controls passed.
+Curated strategy reports and the cross-methodology synthesis are under:
 
-Canada indicator CNN1D lowers price RMSE by 3.21% versus persistence in all three seeds. United
-States indicator DNFS improves by 3.19% in all three seeds. Japan Close-only MLP improves by 0.45%
-in two of three seeds and is best treated as a tie. Persistence remains strongest in France,
-Germany, Italy, and the United Kingdom.
-
-Recursive forecasting is substantially stronger at the matched endpoint: it beats direct
-forecasting in 50 of 56 shared non-persistence model-feature-market comparisons, with a median
-direct penalty of 7.48%. LSTM-GRU improves on standalone LSTM in 13 of 14 direct conditions and 32
-of 42 paired seeds, but neither recurrent model beats persistence on aggregate direct price RMSE.
-Curated evidence is under
-[`results/experiments/g7_expanding_direct_h20/`](results/experiments/g7_expanding_direct_h20/).
+- [`results/experiments/g7_expanding_recursive_h20/`](results/experiments/g7_expanding_recursive_h20/)
+- [`results/experiments/g7_expanding_direct_h20/`](results/experiments/g7_expanding_direct_h20/)
+- [`results/experiments/g7_rolling_recursive_h20/`](results/experiments/g7_rolling_recursive_h20/)
+- [`results/experiments/g7_rolling_direct_h20/`](results/experiments/g7_rolling_direct_h20/)
+- [`results/experiments/g7_full_factorial_h20/`](results/experiments/g7_full_factorial_h20/)
 
 ## G7 benchmark design
 
@@ -235,8 +230,8 @@ or easily regenerated artifacts.
 - BIST100 linear regression with indicators is numerically unstable under recursive forecasting.
 - The G7 DAX snapshot is the `^GDAXI` performance index, while the other datasets do not all share
   that total-return treatment.
-- Standalone LSTM is included in the G7 expanding-direct benchmark but not the expanding-recursive
-  benchmark, so its LSTM-GRU comparison currently applies only to direct endpoint forecasting.
+- Standalone LSTM is included only in the three-seed G7 expanding-direct slice, so its LSTM-GRU
+  comparison does not extend to the full five-seed or recursive/rolling matrices.
 
 ## Useful commands
 

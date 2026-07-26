@@ -517,18 +517,20 @@ tables, divergence records, and key plots. The principal result is market-depend
 remains strongest on WIG20 and BIST100, while technical-indicator CNN1D beats persistence on the
 S&P 500 in all five seeds and at all 20 recursive horizons.
 
-The controlled seven-market expanding-recursive study is available under
-[`results/experiments/g7_expanding_recursive_h20/`](results/experiments/g7_expanding_recursive_h20/).
-All 154 runs completed and passed the canonical schedule checks. Persistence remains strongest in
-France, Italy, and the United Kingdom; learned models produce repeatable gains in Canada, Japan,
-and the United States.
+The complete matched seven-market study contains 1,274 completed physical runs and no failures or
+divergences. It spans expanding and rolling windows, direct and recursive forecasting, both
+feature conditions, and five neural seeds. Recursive step 20 beats direct `t+20` in 127 of 140
+matched learned-model comparisons. Expanding history beats rolling in 103 of 140 matched
+comparisons. CNN1D and DNFS provide the strongest learned-model results, while persistence remains
+best in Italy and the United Kingdom.
 
-The matched seven-market expanding-direct study is available under
-[`results/experiments/g7_expanding_direct_h20/`](results/experiments/g7_expanding_direct_h20/).
-All 238 runs completed without divergence. Recursive step-20 forecasts outperform direct `t+20`
-forecasts in 50 of 56 shared non-persistence comparisons. LSTM-GRU improves on standalone LSTM in
-13 of 14 market-feature conditions, but neither recurrent model beats persistence in aggregate
-direct price RMSE.
+The four strategy reports and compact synthesis are available under:
+
+- [`results/experiments/g7_expanding_recursive_h20/`](results/experiments/g7_expanding_recursive_h20/)
+- [`results/experiments/g7_expanding_direct_h20/`](results/experiments/g7_expanding_direct_h20/)
+- [`results/experiments/g7_rolling_recursive_h20/`](results/experiments/g7_rolling_recursive_h20/)
+- [`results/experiments/g7_rolling_direct_h20/`](results/experiments/g7_rolling_direct_h20/)
+- [`results/experiments/g7_full_factorial_h20/`](results/experiments/g7_full_factorial_h20/)
 
 ### Direct versus recursive and rolling versus expanding
 
